@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Must be at the top of the file.
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 define( 'MAI_SIMPLE_URLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MAI_SIMPLE_URLS_URL', plugins_url( '', __FILE__ ) );
@@ -44,7 +44,7 @@ add_action( 'plugins_loaded', 'mai_surls_updater' );
  */
 function mai_surls_updater() {
 	// Bail if plugin updater is not loaded.
-	if ( ! class_exists( 'YahnisElsts\PluginUpdateChecker\v5\PucFactory' ) ) {
+	if ( ! class_exists( 'YahnisElsts\PluginUpdateChecker\v6\PucFactory' ) ) {
 		return;
 	}
 
