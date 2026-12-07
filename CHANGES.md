@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 (12/6/26)
+* Changed: Requires PHP 8.1 or newer.
+* Changed: Updated the plugin updater to version 6.0.
+
 ## 1.0.4 (5/26/26)
 * Changed: Removed `node_modules` from version control (dev-only files committed in error; not used at runtime).
 
