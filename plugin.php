@@ -6,7 +6,8 @@
  * Description: Mai Simple URLs is a fork of the original Simple URLs plugin from StudioPress, before it became Lasso. It's a complete URL management system that allows you create, manage, and track outbound links from your site by using custom post types and 301 redirects.
  * Author: BizBudding
  * Author URI:  https://bizbudding.com
- * Version: 1.0.4
+ * Version: 1.0.5
+ * Requires PHP: 8.1
  *
  * Text Domain: simple-urls
  * Domain Path: /languages
@@ -22,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Must be at the top of the file.
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 define( 'MAI_SIMPLE_URLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MAI_SIMPLE_URLS_URL', plugins_url( '', __FILE__ ) );
@@ -43,7 +44,7 @@ add_action( 'plugins_loaded', 'mai_surls_updater' );
  */
 function mai_surls_updater() {
 	// Bail if plugin updater is not loaded.
-	if ( ! class_exists( 'YahnisElsts\PluginUpdateChecker\v5\PucFactory' ) ) {
+	if ( ! class_exists( 'YahnisElsts\PluginUpdateChecker\v6\PucFactory' ) ) {
 		return;
 	}
 
