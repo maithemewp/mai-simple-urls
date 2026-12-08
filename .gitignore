@@ -10,14 +10,21 @@
 LICENSE
 README
 temp
-node_modules
-vendor/*
-!vendor/autoload.php
-!vendor/composer
-!vendor/yahnis-elsts
+/node_modules/
+
+# vendor/ is committed (prod-only, --no-dev) so plugin updates apply without a
+# composer build on the server. Allowlist: ignore everything under vendor/ except
+# the autoloader, composer's own files, and each committed production package.
+/vendor/*
+!/vendor/autoload.php
+!/vendor/composer/
+!/vendor/yahnis-elsts/
 vendor/composer/installers
 # installed.php regenerates with the git ref (churns) + is never read at runtime; installed.json is the record.
-vendor/composer/installed.php
+/vendor/composer/installed.php
 
 # deployable-guard's generated pre-commit hook (dev-only; regenerated on install).
 .githooks/
+
+# mai-sites deploy config (per machine).
+mai-sites.json
