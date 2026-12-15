@@ -19,7 +19,6 @@ The main plugin file is `plugin.php`, not `mai-simple-urls.php`. The plugin has 
 
 ## Verify
 
-- `zsh ~/Plugins/.agents/audit.sh mai-simple-urls` prints only the held majors, the wpcs advisory, the npm advisories above, the composer/installers lead and the Dependabot count.
 - `composer install && composer stan` reports no errors.
 - `php <deployable-guard v1>/bin/deployable-guard check --root=.` prints OK.
 
