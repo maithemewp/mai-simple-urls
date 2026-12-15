@@ -8,6 +8,7 @@
  * Author URI:  https://bizbudding.com
  * Version: 1.0.5
  * Requires PHP: 8.1
+ * Tested up to: 7.2
  *
  * Text Domain: simple-urls
  * Domain Path: /languages
