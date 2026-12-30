@@ -26,6 +26,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Must be at the top of the file.
 use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
+if (
+	is_readable( __DIR__ . '/php-guard.php' )
+	&& ! ( require __DIR__ . '/php-guard.php' )(
+		'8.1',
+		'Mai Simple URLs'
+	)
+) {
+	return;
+}
+
 define( 'MAI_SIMPLE_URLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MAI_SIMPLE_URLS_URL', plugins_url( '', __FILE__ ) );
 
