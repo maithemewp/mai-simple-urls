@@ -11,17 +11,32 @@
     },
     "require-dev": {
         "php": "^5.6 || ^7 || ^8",
-        "dealerdirect/phpcodesniffer-composer-installer": "*",
-        "squizlabs/php_codesniffer": "^3.3.1",
-        "phpcompatibility/phpcompatibility-wp": "*",
-        "wp-coding-standards/wpcs": "^1",
-        "bizbudding/deployable-guard": "^1"
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
+        "squizlabs/php_codesniffer": "^3.13.6",
+        "phpcompatibility/phpcompatibility-wp": "^2.1.8",
+        "wp-coding-standards/wpcs": "^3.4.1",
+        "bizbudding/deployable-guard": "^1",
+        "phpstan/phpstan": "^2.4",
+        "php-stubs/wordpress-stubs": "^7.1"
     },
     "config": {
         "sort-order": true,
         "allow-plugins": {
             "composer/installers": true,
             "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "platform": {
+            "php": "8.1"
+        }
+    },
+    "extra": {
+        "mai-plugins": {
+            "held": {
+                "composer:squizlabs/php_codesniffer": {
+                    "version": "4",
+                    "why": "wp-coding-standards/wpcs 3.4.1 requires php_codesniffer ^3.13.5"
+                }
+            }
         }
     },
     "minimum-stability": "dev",
@@ -34,11 +49,15 @@
             "sh -c 'test -f vendor/bin/deployable-guard && php vendor/bin/deployable-guard install-hook || true'"
         ],
         "post-install-cmd": [
-            "@install-git-hooks"
+            "@install-git-hooks",
+            "@blank-root-reference"
         ],
         "post-update-cmd": [
-            "@install-git-hooks"
-        ]
+            "@install-git-hooks",
+            "@blank-root-reference"
+        ],
+        "stan": "phpstan analyse --memory-limit=1G",
+        "blank-root-reference": "php -r \"\\$h = trim((string) shell_exec('git rev-parse HEAD 2>/dev/null')); if (\\$h === '') { exit; } foreach (['vendor/composer/installed.php', 'vendor-prefixed/composer/installed.php'] as \\$f) { if (is_file(\\$f)) { file_put_contents(\\$f, str_replace(\\\"'\\\" . \\$h . \\\"'\\\", 'null', file_get_contents(\\$f))); } }\""
     },
     "support": {
         "issues": "https://github.com/maithemewp/mai-simple-urls/issues",

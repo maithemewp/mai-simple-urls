@@ -5,9 +5,8 @@
     "type": "git",
     "url": "https://github.com/maithemewp/mai-simple-urls"
   },
-  "dependencies": {},
   "devDependencies": {
-    "node-wp-i18n": "^1.2.3"
+    "node-wp-i18n": "^1.2.8"
   },
   "scripts": {
     "makepot": "wpi18n makepot --exclude=vendor,node_modules",

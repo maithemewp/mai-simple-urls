@@ -1,0 +1,25 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Strict comparison using \=\=\= between ''clicks'' and array will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: includes/class-simple-urls-admin.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''permalink'' and array will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: includes/class-simple-urls-admin.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''url'' and array will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: includes/class-simple-urls-admin.php
+
+		-
+			message: '#^Constant MAI_SIMPLE_URLS_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-simple-urls.php
