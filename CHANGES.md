@@ -1,6 +1,7 @@
 # Changelog
 
-## 1.0.6 (TBD)
+## 1.0.6 (12/31/26)
+* Changed: [Developers] Updated composer/installers to 2.4.0.
 * Fixed: On PHP older than 8.1 the plugin now turns itself off with a notice in the Dashboard, instead of taking the whole site down.
 
 ## 1.0.5 (12/6/26)
